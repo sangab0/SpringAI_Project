@@ -1,0 +1,95 @@
+# 참고용 — 실제로 앱이 읽는 설정은 src/main/resources/application.properties 입니다.
+# 같은 설정을 YAML 형식으로 쓰면 이렇게 됩니다. (이 위치의 파일은 Spring Boot 가 자동으로 읽지 않습니다)
+# properties 를 바꿨다면 이 파일은 최신이 아닐 수 있습니다.
+
+spring:
+  application:
+    name: MySpringAIProject
+  # chap09 : 이미지·음성 업로드 크기 제한 (기본값 1MB 로는 사진·녹음 파일이 거절된다)
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  # chap05~ : pgvector 접속 정보 (docker-compose.yml 의 계정과 동일, 로컬 실습 전용)
+  # pgvector/pgvector 이미지는 Docker Compose 연동이 PostgreSQL로 자동 인식하지 못하므로 직접 지정한다
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ragdb
+    username: rag
+    password: ragpass
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: gpt-4o-mini
+        # 실습 지침: "temperature는 0.3 고정 권장"
+        # 프롬프트 차이만 관찰하기 위해 무작위성을 낮춘다
+        temperature: 0.3
+        #temperature: 0.7
+        #max-tokens: 500
+      embedding:
+        options:
+          model: text-embedding-3-small
+      # chap09 : 이미지 생성 (S09 S6) — 프로젝트에서 허용된 모델만 사용 가능
+      image:
+        model: gpt-image-2.5-flare
+        # 비용은 모델보다 품질이 좌우한다. low(초안, 최저가) | medium(수업 시연 권장) | high
+        quality: medium
+      audio:
+        transcription:
+          model: whisper-1
+        speech:
+          model: gpt-4o-mini-tts
+          voice: alloy
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true          # 시작 시 vector 확장 / 테이블 자동 생성
+        dimensions: 1536                 # text-embedding-3-small 의 출력 차원과 반드시 일치
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+    # chap08 : MCP 클라이언트 (S08 S12) — 기본은 꺼짐. 켜려면 환경 변수 MCP_ENABLED=true + Node.js 필요
+    mcp:
+      client:
+        enabled: ${MCP_ENABLED:false}
+        name: chap08-mcp-client
+        stdio:
+          connections:
+            filesystem:
+              # Windows 의 npx 는 배치 파일(npx.cmd)이라 Java 가 직접 실행하지 못하므로 cmd.exe /c 로 감싼다
+              # macOS/Linux 는 command: npx 로 바꾸고 args 의 "/c", "npx" 두 줄을 삭제한다
+              command: cmd.exe
+              args:
+                - "/c"
+                - "npx"
+                - "-y"
+                - "@modelcontextprotocol/server-filesystem"
+                # MCP 서버가 접근할 수 있는 유일한 폴더 (반드시 존재해야 함).
+                # filesystem 서버는 쓰기 도구도 노출하므로 실습 원본이 아닌 전용 폴더로 범위를 좁힌다 (S08 S9)
+                - "${MCP_FS_PATH:./mcp-docs}"
+
+# chap08 : DB 조회 Tool 의 데모 인증 주체 (S08 S8)
+demo:
+  # 데모 사용자 (SecurityContext 대체) - 이 사용자만 자신의 주문을 조회할 수 있다
+  current-user: "user-1024"
+
+# 실습용 청킹 파라미터
+rag:
+  # 청킹 실험 대상 크기 (S06 S6)
+  chunk-sizes: 200,500,1000
+  # 현재 운영 설정 (Before/After 실험의 기준선)
+  active-chunk-size: 500
+  top-k: 4
+  similarity-threshold: 0.0
+
+expert:
+  top-k: 6                    # 판단에는 비교 대상이 여러 개 필요 (Q&A보다 많이)
+  # HITL 라우팅 임계값 (S07 S10)
+  auto-approve-score: 80      # 이상이면 자동 진행
+  review-required-score: 50   # 미만이면 판단 보류
+
+logging:
+  level:
+    dev.first.myspringai: DEBUG
+    # Spring AI 내부 동작(Tool 호출·MCP 통신 등)을 볼 때만 주석 해제
+    # (chap09 에서는 이미지 base64 가 콘솔에 길게 찍힐 수 있다)
+    # org.springframework.ai: DEBUG
