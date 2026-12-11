@@ -1,4 +1,4 @@
-package dev.first.myspringaiproject.cho02_chatmodel;
+package dev.first.myspringaiproject.chop02_chatmodel;
 
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.openai.OpenAiChatModel;

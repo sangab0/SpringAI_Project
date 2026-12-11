@@ -1,7 +1,7 @@
-package dev.first.myspringaiproject.cho02_chatmodel;
+package dev.first.myspringaiproject.chop02_chatmodel;
 
-import dev.first.myspringaiproject.cho02_chatmodel.dto.Answer;
-import dev.first.myspringaiproject.cho02_chatmodel.dto.Question;
+import dev.first.myspringaiproject.chop02_chatmodel.dto.Answer;
+import dev.first.myspringaiproject.chop02_chatmodel.dto.Question;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;

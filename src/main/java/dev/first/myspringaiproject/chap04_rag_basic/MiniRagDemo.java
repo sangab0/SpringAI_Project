@@ -65,13 +65,14 @@ public class MiniRagDemo {
         vectorStore.add(chunks);
         System.out.printf("      원본 %d건 -> 청크 %d건 적재 완료%n%n", docs.size(), chunks.size());
 
-        String question = "유연근무 신청은 매월 몇일까지 신청해야 하나요? 그리고 신규입사자의 재택근무 신청은 언제 부터 할 수 있나요?";
+        //String question = "유연근무 신청은 매월 몇일까지 신청해야 하나요? 그리고 신규입사자의 재택근무 신청은 언제 부터 할 수 있나요?";
+        String question = "15일의 유급휴가를 받는 조건은 무엇인가요? 그리고 자기계발 시간은 언제 인가요?";
 
         // ---------- 2. 검색 ---------- (2·3단계는 S05에서 QuestionAnswerAdvisor가 대신 처리)
         System.out.println("[2/3] 유사도 검색 (LLM 호출 전 - 근거 확인)");
         System.out.println("      질문: " + question);
         List<Document> found = vectorStore.similaritySearch(
-                SearchRequest.builder().query(question).topK(3).build());
+                SearchRequest.builder().query(question).topK(5).build());
 
         for (int i = 0; i < found.size(); i++) {
             Document d = found.get(i);
@@ -84,6 +85,7 @@ public class MiniRagDemo {
 
         // ---------- 3. 생성 ----------
         System.out.println("[3/3] 근거를 주입해 답변 생성");
+        //found List<Document>
         String context = found.stream().map(Document::getText).collect(Collectors.joining("\n---\n"));
 
         String withRag = chatClient.prompt()
