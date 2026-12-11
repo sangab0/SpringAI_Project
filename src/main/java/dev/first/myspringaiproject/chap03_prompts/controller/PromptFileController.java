@@ -39,6 +39,7 @@ public class PromptFileController {
     /**
      * 실전형 — {service} 바인딩 후 전달 (S8 + S9 결합)
      * 테스트: GET http://localhost:8080/api/s03/template/chat?service=OO쇼핑 고객센터&question=환불은 며칠 이내에 신청해야 하나요?
+     * http://localhost:8080/api/s03/template/chat?service=OO카드 고객센터&question=카드 분실 신청은 어떻게 해야 하나요?
      */
     @GetMapping("/chat")
     public Map<String, String> chat(

@@ -4,6 +4,7 @@ import dev.first.myspringaiproject.chap03_prompts.dto.TokenUsage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.stereotype.Component;
 
@@ -29,13 +30,19 @@ public class PromptCaller {
 
     /** user 채널만 사용 */
     public String user(String userText) {
-        return text(chatClient.prompt().user(userText).call().chatResponse());
+        return text(chatClient.prompt()
+                .user(userText)
+                .call()
+                .chatResponse());
     }
 
     /** system + user — S6의 역할 분리 */
     public String systemAndUser(String systemText, String userText) {
-        return text(chatClient.prompt().system(systemText)
-                .user(userText).call().chatResponse());
+        return text(chatClient.prompt()
+                .system(systemText)
+                .user(userText)
+                .call()
+                .chatResponse());
     }
 
     /** 토큰 수(입력 · 출력 · 합계)까지 필요한 경우 */
@@ -54,7 +61,7 @@ public class PromptCaller {
      * ChatReponse는 텍스트 외에 토큰사용량, 정상종료 여부, 메타데이터 등의 정보도 표시
      */
     private String text(ChatResponse response) {
-        var usage = response.getMetadata().getUsage();
+        Usage usage = response.getMetadata().getUsage();
         log.debug("model={} tokens(prompt/completion/total)={}/{}/{}",
                 response.getMetadata().getModel(),
                 usage.getPromptTokens(), usage.getCompletionTokens(), usage.getTotalTokens());

@@ -18,7 +18,8 @@ public class PromptTemplateController {
 
     /**
      * 대비용 — 문자열 연결(+) 방식
-     * 테스트: GET http://localhost:8080/api/s03/template/travel/concat?role=여행 전문가&format=번호 목록 3개&question=가을에 가기 좋은 국내 여행지를 추천해 주세요
+     * 테스트: GET
+     * http://localhost:8080/api/s03/template/travel/concat?role=여행 전문가&format=번호 목록 3개&question=가을에 가기 좋은 국내 여행지를 추천해 주세요
      */
     @GetMapping("/travel/concat")
     public Map<String, String> travelConcat(

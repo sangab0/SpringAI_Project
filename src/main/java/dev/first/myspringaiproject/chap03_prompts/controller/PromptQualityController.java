@@ -50,7 +50,8 @@ public class PromptQualityController {
 
     /**
      * S7 — 4요소(역할·형식·제약·톤) 고객센터 봇
-     * 테스트: GET http://localhost:8080/api/s03/system-prompt/customer-center?company=OO쇼핑&question=주문한 상품을 개봉했는데 환불이 되나요?
+     * 테스트: GET
+     * http://localhost:8080/api/s03/system-prompt/customer-center?company=OO쇼핑&question=주문한 상품을 개봉했는데 환불이 되나요?
      */
     @GetMapping("/system-prompt/customer-center")
     public Map<String, String> customerCenter(
@@ -64,7 +65,8 @@ public class PromptQualityController {
 
     /**
      * S7 — 제약(하지 말 것)의 효과: 정책에 없는 질문을 넣어 본다
-     * 테스트: GET http://localhost:8080/api/s03/system-prompt/out-of-policy?question=이 회사 주가 전망이 어떤가요?
+     * 테스트: GET
+     * http://localhost:8080/api/s03/system-prompt/out-of-policy?question=이 회사 주가 전망이 어떤가요?
      */
     @GetMapping("/system-prompt/out-of-policy")
     public Map<String, String> outOfPolicy(

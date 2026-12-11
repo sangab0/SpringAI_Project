@@ -57,6 +57,13 @@
             <scope>runtime</scope>
             <optional>true</optional>
         </dependency>
+
+        <!-- RAG용 Advisor(QuestionAnswerAdvisor) + Vector Store core(SimpleVectorStore 포함) — DB 설치 불필요 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-vector-store-advisor</artifactId>
+        </dependency>
+
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
