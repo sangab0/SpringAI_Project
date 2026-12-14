@@ -1,7 +1,7 @@
-package dev.first.myspringaiproject.chop02_chatmodel;
+package dev.first.myspringaiproject.chap02_chatmodel;
 
-import dev.first.myspringaiproject.chop02_chatmodel.dto.Answer;
-import dev.first.myspringaiproject.chop02_chatmodel.dto.Question;
+import dev.first.myspringaiproject.chap02_chatmodel.dto.Answer;
+import dev.first.myspringaiproject.chap02_chatmodel.dto.Question;
 import org.springframework.web.bind.annotation.*;
 
 /**

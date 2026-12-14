@@ -81,7 +81,13 @@
             <scope>runtime</scope>
             <optional>true</optional>
         </dependency>
-	</dependencies>
+        <!-- chap08 : MCP Client -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-client</artifactId>
+        </dependency>
+
+    </dependencies>
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
